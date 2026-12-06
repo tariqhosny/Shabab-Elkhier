@@ -16,9 +16,9 @@
                 <br>
                 <br>
                 <div class="row align-items-center">
-                    <div class="col-lg-6 col-md-12 col-12">
+                    <div class="col-lg-12 col-md-12 col-12">
                         <div class="header-content">
-                            <p style="font-size:25px; text-align: right">
+                            <p style="font-size:25px; text-align: center">
                                 الان تستطيع التعرف علي درجات الطالب في السنوات السابقة، وايضا مقرر العام القادم:
                             </p>
                             {% comment %} <p style="font-size:25px; text-align: right">
@@ -28,9 +28,9 @@
                                 الان تستطيع التعرف علي نتيجة الطالب في مسابقة هذا العام:
                             </p> {% endcomment %}
                             <div class="row button" style="text-align: center">
-                                <div class="col-md-6">
-                                    <div class="navbar-brand">
-                                        <a class="primary-btn landing-button" href="{% url 'result' %}">احصل علي النتائج السابقة</a>
+                                <div class="col-md-12">
+                                    <div>
+                                        <a class="primary-btn landing-button" href="{% url 'result' %}">احصل علي المقرر والنتائج السابقة</a>
                                     </div>
                                 </div>
                                 {% comment %} <div class="col-md-6">
@@ -46,11 +46,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-6 col-md-12 col-12">
+                    {% comment %} <div class="col-lg-6 col-md-12 col-12">
                         <div class="header-image border-width">
                             <img src="{% static 'image/1.JPG' %}" alt="#" />
                         </div>
-                    </div>
+                    </div> {% endcomment %}
                 </div>
                 {% endif %}
             </div>
