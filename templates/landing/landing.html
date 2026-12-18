@@ -9,7 +9,11 @@
         <section id="hero-area" class="background header-area header-eight">
             <div class="container">
                 {% if success != None %}
-                    {% include 'landing/registration-form-success.html' %}
+                    {% if success == 'success' %}
+                        {% include 'landing/registration-form-success.html' %}
+                    {% else %}
+                        {% include 'landing/registration-form-success_illegal.html' %}
+                    {% endif %}
                 {% else %}
                 <h1 style="text-align:center; color:white">مسابقة شباب الخير بالبرقي</h1>
                 <br>

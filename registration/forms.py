@@ -35,13 +35,24 @@ class SubmitNewStudentForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         student_id = kwargs.pop('student_id', None)
         min_amount = kwargs.pop('min_amount', None)
+        current_amount = kwargs.pop('current_amount', None)
         
         parts = Part.objects.filter(active=True)
         if min_amount is not None:
-            parts = Part.objects.filter(
-                number__gte=min_amount,
-                active=True
-            )
+            if min_amount > 20:
+                parts = Part.objects.filter(
+                    number__gte=min_amount,
+                    active=True
+                )
+            else:
+                parts = Part.objects.filter(
+                    number__gt=current_amount,
+                    number__lt=min_amount,
+                )
+                parts = parts | Part.objects.filter(
+                                    number__gte=min_amount,
+                                    active=True
+                                )
         else:
             parts = Part.objects.filter(active=True)
 

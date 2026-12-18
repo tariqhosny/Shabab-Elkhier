@@ -31,27 +31,37 @@ def registration(request):
                         try:
                             student = Student.objects.get(national_id = national_id)
                             form['min_amount'] = student.next_amount.number
+                            last_grade = int(student.last_grade)
+                            if last_grade > 58:
+                                form['current_amount'] = student.last_part.number
+                            else:
+                                form['current_amount'] = student.last_part.number - 1
                             form['student'] = student
-                            form['form'] = SubmitNewStudentForm(initial={'national_id': form['nationalID'], 'name': student.name, 'phone': student.phone}, min_amount=form['min_amount'])
+                            form['form'] = SubmitNewStudentForm(initial={'national_id': form['nationalID'], 'name': student.name, 'phone': student.phone}, min_amount=form['min_amount'], current_amount=form['current_amount'])
                         except:
                             form['min_amount'] = 1
                             form['student'] = None
-                            form['form'] = SubmitNewStudentForm(initial={'national_id': form['nationalID']}, min_amount=form['min_amount'])
+                            form['form'] = SubmitNewStudentForm(initial={'national_id': form['nationalID']}, min_amount=form['min_amount'], current_amount=form['current_amount'])
                     else:
                         try:
                             student = Student.objects.get(national_id = national_id)
                             form['min_amount'] = student.next_amount.number
+                            last_grade = int(student.last_grade)
+                            if last_grade > 58:
+                                form['current_amount'] = student.last_part.number
+                            else:
+                                form['current_amount'] = student.last_part.number - 1
                             form['student'] = student
-                            form['form'] = SubmitNewStudentForm(min_amount=form['min_amount'], student_id=newStudent.id)
+                            form['form'] = SubmitNewStudentForm(min_amount=form['min_amount'], student_id=newStudent.id, current_amount=form['current_amount'])
                         except:
                             form['min_amount'] = 1
                             form['student'] = None
-                            form['form'] = SubmitNewStudentForm(min_amount=form['min_amount'], student_id=newStudent.id)        
+                            form['form'] = SubmitNewStudentForm(min_amount=form['min_amount'], student_id=newStudent.id, current_amount=form['current_amount'])        
         elif 'submitForm' in request.POST:
             form['hideNationalID'] = True
             newStudent = NewStudent.objects.filter(national_id = form['nationalID']).first()
             if newStudent is None:
-                form['form'] = SubmitNewStudentForm(request.POST, min_amount=form['min_amount'])
+                form['form'] = SubmitNewStudentForm(request.POST, min_amount=form['min_amount'], current_amount=form['current_amount'])
                 if form['form'].is_valid():
                     submittedStudent = form['form'].save(commit=False)
                     phone = arabic_to_english(form['form'].cleaned_data.get('phone'))
@@ -68,9 +78,12 @@ def registration(request):
                         submittedStudent.from_baqra = True
                     form['form'].save()
                     form['form'] = SubmitNewStudentForm()
-                    return HttpResponseRedirect("/?sucessSubmit=1")
+                    if bool(part.active) == True:
+                        return HttpResponseRedirect("/?successSubmit=success")
+                    else:
+                        return HttpResponseRedirect("/?successSubmit=illegal")
             else:
-                form['form'] = SubmitNewStudentForm(request.POST, min_amount=form['min_amount'], instance=newStudent)
+                form['form'] = SubmitNewStudentForm(request.POST, min_amount=form['min_amount'], instance=newStudent, current_amount=form['current_amount'])
                 if form['form'].is_valid():
                     submittedStudent = form['form'].save(commit=False)
                     phone = arabic_to_english(form['form'].cleaned_data.get('phone'))
@@ -83,7 +96,10 @@ def registration(request):
                         submittedStudent.from_baqra = True
                     form['form'].instance.save()
                     form['form'] = SubmitNewStudentForm()
-                    return HttpResponseRedirect("/?sucessSubmit=1")
+                    if bool(part.active) == True:
+                        return HttpResponseRedirect("/?successSubmit=success")
+                    else:
+                        return HttpResponseRedirect("/?successSubmit=illegal")
     elif request.method == 'GET':
         form['hideNationalID'] = False
         form['nationalID'] = None

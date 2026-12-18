@@ -10,10 +10,10 @@ from importData.models import Grade, Student
 
 def landing(request):
     try:
-        success = request.GET.get('sucessSubmit')
+        success = request.GET.get('successSubmit')
         return render(request, 'landing/landing.html', {'success': success})
-    except:
-        print('error')
+    except Exception as e:
+        print("Error:", e)
     return render(request, 'landing/landing.html')
 
 @csrf_exempt
