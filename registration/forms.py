@@ -2,6 +2,22 @@ from django import forms
 from importData.models import Soura, Part
 from .models import NewStudent
 
+class PartSelect(forms.Select):
+    def create_option(self, name, value, label, selected, index,
+                      subindex=None, attrs=None):
+
+        option = super().create_option(
+            name, value, label, selected, index,
+            subindex=subindex, attrs=attrs
+        )
+
+        instance = getattr(value, 'instance', None)
+
+        if instance:
+            option['attrs']['data-active'] = str(instance.active).lower()
+
+        return option
+    
 class NationalIDForm(forms.Form):
     nationalID = forms.CharField(max_length=14, min_length=14, label="الرقم القومي", widget=forms.TextInput(attrs={'placeholder': 'ادخل الرقم القومي'}))
 
@@ -31,6 +47,9 @@ class SubmitNewStudentForm(forms.ModelForm):
     class Meta:
         model = NewStudent
         fields = ['national_id', 'name', 'phone', 'part', 'soura', 'checkbox', 'ahkam_checkbox']
+        widgets = {
+            'part': PartSelect()
+        }
     
     def __init__(self, *args, **kwargs):
         student_id = kwargs.pop('student_id', None)
@@ -68,7 +87,11 @@ class SubmitNewStudentForm(forms.ModelForm):
 
         self.fields['part'].label = "عدد الاجزاء"
         self.fields['soura'].label = 'السورة'
-        self.fields['part'].widget.attrs.update({'id':'part', 'name':'part'})
+        self.fields['part'].widget.attrs.update({
+            'id':'part',
+            'name':'part',
+            'onchange': 'checkPartStatus(this)'
+            })
         self.fields['soura'].widget.attrs.update({'id':'soura', 'name':'soura'})
         self.fields['soura'].queryset = Soura.objects.none()
         self.fields['part'].queryset = parts

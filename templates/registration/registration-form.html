@@ -5,6 +5,32 @@
 {% block content %}
   <!DOCTYPE html>
   <html dir="rtl" lang="ar">
+      <div class="modal fade" id="inactivePartModal" tabindex="-1"
+        aria-labelledby="inactivePartModalLabel" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="bg-warning text-center" style="padding: 20px;">
+                  <div class="row text-center">
+                      <div class="section-title text-center">
+                        <h2>ده مش المقرر بتاعك</h2>
+                      </div>
+                  </div>
+                </div>
+
+                <div class="text-center" style="padding: 20px;">
+                  <h4>انت كدة اخترت جزء اقل من المقرر بتاعك وده ممكن يتسبب انه يحرمك من الجائزة</h4>
+                </div>
+
+                <div class="button text-center rounded-buttons" style="padding-bottom: 20px;">
+                    <button type="button" class="btn primary-btn rounded-full" data-bs-dismiss="modal">
+                        تمام
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
     <body>
       <!-- ========================= contact-section start ========================= -->
       <section id="contact" class="contact-section background">
@@ -58,6 +84,30 @@
             }
           })
         };
+        let previousPartValue = null;
+
+        const partSelect = document.getElementById('part');
+
+        partSelect.addEventListener('focus', function () {
+            previousPartValue = this.value;
+        });
+
+        function checkPartStatus(selectElement) {
+
+            const selectedOption = selectElement.options[selectElement.selectedIndex];
+
+            if (selectedOption.dataset.active === 'false') {
+
+                const modal = new bootstrap.Modal(
+                    document.getElementById('inactivePartModal')
+                );
+
+                modal.show();
+
+            } else {
+                previousPartValue = selectElement.value;
+            }
+        }
     </script>
     </body>
   </html>
